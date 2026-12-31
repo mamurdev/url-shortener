@@ -1,0 +1,14 @@
+services:
+  mongo:
+    image: mongo:8.0
+    # Keep the WiredTiger cache small: this runs on a laptop with 8GB of RAM.
+    command: ["mongod", "--wiredTigerCacheSizeGB", "0.25"]
+    mem_limit: 512m
+    ports:
+      # Local only: there is no password, so don't expose it to the network.
+      - "127.0.0.1:27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+volumes:
+  mongo-data:
