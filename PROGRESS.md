@@ -36,11 +36,11 @@ Terminals (2 total):
 - [x] C4. Commit
 
 ### D. Plan
-- [ ] D1. Interview: Claude asks questions, I answer
-- [ ] D2. Save the result as `docs/spec.md`
-- [ ] D3. Read the spec myself and fix what's wrong
-- [ ] D4. Split it into tickets in `docs/tickets/`
-- [ ] D5. Commit
+- [x] D1. Interview: Claude asks questions, I answer
+- [x] D2. Save the result as `docs/spec.md`
+- [x] D3. Read the spec myself and fix what's wrong
+- [x] D4. Split it into tickets in `docs/tickets/`
+- [x] D5. Commit
 
 ### E. Build (repeat the ticket loop for each one)
 - [ ] Ticket 1. Create a short link and redirect
