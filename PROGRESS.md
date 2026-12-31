@@ -27,13 +27,13 @@ Terminals (2 total):
 - [x] B5. Start MongoDB with Docker Compose. Check: container is running
 - [x] B6. Create `.env`. Check: git ignores it
 - [x] B7. First commit
-- [ ] B8. Create the GitHub repo and push
+- [x] B8. Create the GitHub repo and push
 
 ### C. Prepare Claude Code
-- [ ] C1. Start Claude Code in Terminal 1
-- [ ] C2. Write the project `CLAUDE.md` (stack, folders, commands)
-- [ ] C3. Check that it loaded: ask "What are my rules for this project?"
-- [ ] C4. Commit
+- [x] C1. Start Claude Code in Terminal 1
+- [x] C2. Write the project `CLAUDE.md` (stack, folders, commands)
+- [x] C3. Check that it loaded: ask "What are my rules for this project?"
+- [x] C4. Commit
 
 ### D. Plan
 - [ ] D1. Interview: Claude asks questions, I answer
