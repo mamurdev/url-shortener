@@ -43,7 +43,7 @@ Terminals (2 total):
 - [x] D5. Commit
 
 ### E. Build (repeat the ticket loop for each one)
-- [ ] Ticket 1. Create a short link and redirect
+- [x] Ticket 1. Create a short link and redirect
 - [ ] Ticket 2. Validate URLs and return clear errors
 - [ ] Ticket 3. Register and log in
   - [ ] REMINDER: before committing, open a NEW Claude Code session in Terminal 2 and type: "Review my uncommitted changes against the ticket 3 file. Only report problems, don't edit anything."
@@ -94,3 +94,6 @@ Terminals (2 total):
 
 ## Notes (what I learned)
 
+### Ticket 1
+- Duplicate codes: `unique: true` of MongoDB refuses to have the same code twice. Attempts are allowed up to 5 times.
+- Race condition: two requests check at the same moment, both think the code is free, and both save it. So we save first and don't check.

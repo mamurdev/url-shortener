@@ -30,3 +30,48 @@
 ## Not in this ticket
 URL validation (ticket 2), login (ticket 3), owners (ticket 4), clicks (ticket 5).
 Until ticket 4, anyone can create links, so run the app only on this laptop.
+
+## Plan
+Agreed before coding.
+
+**Request flow**
+- `POST /links` → make a code → save it → return the link
+- `GET /aB3xK9p` → find the link → 302 to the long URL
+
+**Files in `src/links/`**
+
+| File | Job |
+|---|---|
+| `link.schema.ts` | What a link looks like in MongoDB: `code` (unique), `url`, `createdAt` |
+| `code-generator.ts` | Makes a random code and skips reserved names |
+| `links.service.ts` | All database queries for links |
+| `links.controller.ts` | `POST /links` |
+| `redirect.controller.ts` | `GET /:code`, registered last |
+| `links.module.ts` | Connects these parts |
+
+**Interface**
+
+```ts
+class LinksService {
+  create(url: string): Promise<Link>;
+  findByCode(code: string): Promise<Link | null>;
+}
+```
+
+**Main choices**
+1. **Taken codes:** save and let the unique index refuse a duplicate, then try a new code, up to 5 times. Checking first isn't safe, because two requests can check at the same moment.
+2. **Randomness:** `randomInt` from Node's `crypto`, because `Math.random()` can be predicted.
+3. **Reserved names ignore case:** Express treats `/Metrics` and `/metrics` as the same address, so both are blocked.
+4. **Startup:** the app waits until the unique index exists (`waitForModelInit`). It stops with a clear error if `MONGODB_URI` or `BASE_URL` is missing.
+
+**How tests run**
+- Write each test before its code.
+- Tests that need MongoDB use a separate database, `url-shortener-test`, which is emptied between tests.
+- **Tests refuse to run unless the database name ends with `-test`.** The check runs before anything connects or is emptied, so a wrong setting can't delete the links I made by hand.
+- **Database test files run one at a time** (`fileParallelism: false` in the Vitest config for those tests). They share one database, so they could delete each other's data.
+
+**Packages:** `@nestjs/mongoose` 12, `mongoose` 9 and `@nestjs/config` 12. The last one reads `.env` and checks the settings at startup.
+
+**Before starting**
+- Add `BASE_URL=http://localhost:3000` to `.env`.
+- Start MongoDB with `docker compose up -d`.

@@ -7,6 +7,7 @@
 ## What to build
 - A `Dockerfile` that builds the app and runs it on Node 22, without development packages and not as root.
 - A `.dockerignore`, so `.env`, `node_modules` and `.git` never get into the image.
+- The app must accept outside connections inside Docker. Today `src/main.ts` listens only on `127.0.0.1`, so nothing outside the container could reach it.
 - Settings are given when the container starts. No secrets in the image.
 - A new README that replaces the Nest one:
   - what the app does
