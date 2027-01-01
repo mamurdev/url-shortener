@@ -20,8 +20,8 @@ export const options = {
   // A VU (virtual user) is one pretend visitor. It runs the main function again
   // and again. `target` is how many VUs are active at the end of each stage.
   stages: [
-    { duration: '10s', target: 10 }, // warm up: go from 1 to 10 visitors
-    { duration: '30s', target: 10 }, // stay at 10: the part we care about
+    { duration: '10s', target: 50 }, // warm up: go from 1 to 50 visitors
+    { duration: '30s', target: 50 }, // stay at 50: the part we care about
     { duration: '5s', target: 0 }, // slow down and stop
   ],
 
