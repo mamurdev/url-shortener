@@ -1,5 +1,6 @@
-import { Module } from '@nestjs/common';
+import { Module, StandardSchemaValidationPipe } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
+import { APP_PIPE } from '@nestjs/core';
 import { MongooseModule } from '@nestjs/mongoose';
 import { validateEnv } from './env.validation.js';
 import { LinksModule } from './links/links.module.js';
@@ -17,6 +18,11 @@ import { LinksModule } from './links/links.module.js';
     }),
     // Keep this last: it contains GET /:code, which would catch other routes.
     LinksModule,
+  ],
+  providers: [
+    // Checks every parameter that has a schema. It's here and not in main.ts,
+    // so the tests use it too.
+    { provide: APP_PIPE, useClass: StandardSchemaValidationPipe },
   ],
 })
 export class AppModule {}

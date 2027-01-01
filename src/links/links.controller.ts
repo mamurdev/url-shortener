@@ -1,5 +1,10 @@
-import { Body, Controller, Post } from '@nestjs/common';
+import { BadRequestException, Body, Controller, Post } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
+import {
+  type CreateLinkDto,
+  createLinkSchema,
+  isSameHost,
+} from './create-link.schema.js';
 import { LinksService } from './links.service.js';
 
 @Controller('links')
@@ -14,7 +19,14 @@ export class LinksController {
   }
 
   @Post()
-  async create(@Body('url') url: string) {
+  async create(@Body({ schema: createLinkSchema }) { url }: CreateLinkDto) {
+    // Not in the schema, because BASE_URL is only known when the app starts.
+    // A list, like the messages of the validation pipe.
+    if (isSameHost(url, this.baseUrl)) {
+      throw new BadRequestException([
+        'url: must not be a link to this shortener',
+      ]);
+    }
     const link = await this.linksService.create(url);
     return {
       code: link.code,
