@@ -34,6 +34,7 @@ export const options = {
   // There is no speed rule yet: first we measure, then we choose a goal.
   thresholds: {
     http_req_failed: ['rate<0.01'],
+    checks: ['rate>0.99'], // at least 99% must be a 302
   },
 
   // The numbers in the report. p(95) = 200ms means that 95 of 100 requests

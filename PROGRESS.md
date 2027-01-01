@@ -105,8 +105,8 @@ Safety rules:
 ## Later stages (details added when we get there)
 
 ### Stage 2: Load test with k6
-- [ ] Load test with k6. Save the "before" numbers
-- [ ] I write the most important function by hand, Claude reviews it
+- [x] Load test with k6. Save the "before" numbers
+- [x] I write the most important function by hand, Claude reviews it
 - [ ] Quiz: ask my mentor chat for 5 questions
 
 ### Stage 3: Redis cache
