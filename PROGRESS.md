@@ -130,6 +130,7 @@ Steps:
 ### Stage 3b: More copies of the app
 - [ ] 2-3 copies of the app behind Nginx
 - [ ] k6 with 50 visitors. Add the result to `docs/load-tests.md` and compare with stage 3
+- [ ] Quiz: ask my mentor chat for 5 questions
 
 ### Stage 4: Queue for clicks
 - [ ] BullMQ
@@ -141,6 +142,7 @@ Steps:
 
 ### Stage 4b: Kafka
 - [ ] Kafka, a small version
+- [ ] Quiz: ask my mentor chat for 5 questions
 
 ### Stage 5: ClickHouse
 - [ ] ClickHouse for analytics
