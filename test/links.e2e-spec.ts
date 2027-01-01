@@ -1,10 +1,11 @@
-import { INestApplication } from '@nestjs/common';
+import { INestApplication, Logger } from '@nestjs/common';
 import { getConnectionToken } from '@nestjs/mongoose';
 import { Test } from '@nestjs/testing';
 import { Connection } from 'mongoose';
 import request from 'supertest';
 import { App } from 'supertest/types.js';
 import { AppModule } from '../src/app.module.js';
+import { LinksService } from '../src/links/links.service.js';
 
 const LONG_URL = 'https://example.com/some/page?a=1&b=two#part';
 const NOT_FOUND = {
@@ -12,6 +13,10 @@ const NOT_FOUND = {
   message: 'Link not found',
   error: 'Not Found',
 };
+
+function badRequest(message: string) {
+  return { statusCode: 400, message: [message], error: 'Bad Request' };
+}
 
 describe('Links (e2e)', () => {
   let app: INestApplication<App>;
@@ -77,4 +82,74 @@ describe('Links (e2e)', () => {
       await request(app.getHttpServer()).get(`/${code}`).expect(404, NOT_FOUND);
     },
   );
+
+  it('accepts a URL with Korean letters and redirects to the same page', async () => {
+    const url = 'https://ko.wikipedia.org/wiki/한국';
+    const created = await createLink(url).expect(201);
+    expect(created.body.url).toBe(url);
+
+    // Headers can't hold Korean letters, so they are sent percent-encoded.
+    await request(app.getHttpServer())
+      .get(`/${created.body.code}`)
+      .expect(302)
+      .expect('Location', 'https://ko.wikipedia.org/wiki/%ED%95%9C%EA%B5%AD');
+  });
+
+  it.each([
+    ['a missing URL', {}, 'url: is required and must be text'],
+    [
+      'two words',
+      { url: 'not a url' },
+      'url: must not contain spaces or line breaks',
+    ],
+    [
+      'another protocol',
+      { url: 'javascript:alert(1)' },
+      'url: must start with http:// or https://',
+    ],
+    [
+      'our own shortener',
+      { url: 'http://localhost:3000/aB3xK9p' },
+      'url: must not be a link to this shortener',
+    ],
+    [
+      'our own shortener in capital letters',
+      { url: 'HTTP://LOCALHOST:3000/aB3xK9p' },
+      'url: must not be a link to this shortener',
+    ],
+  ])('gives 400 for %s and saves nothing', async (_case, body, message) => {
+    await request(app.getHttpServer())
+      .post('/links')
+      .send(body)
+      .expect(400, badRequest(message));
+
+    expect(await connection.collection('links').countDocuments()).toBe(0);
+  });
+
+  it('gives 400 that names the field when there is no body', async () => {
+    await request(app.getHttpServer())
+      .post('/links')
+      .expect(400, badRequest('url: is required, in a JSON body'));
+  });
+
+  it('gives 500 without details for an unexpected error, and logs it', async () => {
+    const error = new Error('secret database details');
+    const create = vi
+      .spyOn(app.get(LinksService), 'create')
+      .mockRejectedValueOnce(error);
+    const log = vi
+      .spyOn(Logger.prototype, 'error')
+      .mockImplementation(() => undefined);
+
+    try {
+      await createLink(LONG_URL).expect(500, {
+        statusCode: 500,
+        message: 'Internal server error',
+      });
+      expect(log).toHaveBeenCalledWith(error);
+    } finally {
+      create.mockRestore();
+      log.mockRestore();
+    }
+  });
 });
