@@ -35,6 +35,8 @@ This file records what we decided in the interview (step D1) and why. Stage 1 us
   *Why:* this stops dangerous links like `javascript:alert(1)`. We don't visit the URL, because that is slow and a site can be down for a minute.
 - **Links to our own shortener are refused.**
   *Why:* they can create endless redirect loops.
+- **Links to other shorteners are allowed.**
+  *Why:* a list of shorteners is never complete, and it would block useful links like `youtu.be`.
 - **The same URL always gets a new link, even for the same user.**
   *Why:* a user can make separate links for Instagram and email and compare them. We also don't need rules for when two URLs are "the same".
 - **Links never expire.**
@@ -77,7 +79,7 @@ This file records what we decided in the interview (step D1) and why. Stage 1 us
 - **Stats and delete always put `code` and `ownerId` in the same database query.**
   *Why:* another user's link is simply "not found", so the check can't be forgotten halfway.
 
-Tickets 1 and 2 come before login, so creating links is open to everyone until ticket 4. In ticket 4 the owner becomes required, and the old test links are cleared from the local database **after asking first**.
+Tickets 1, 2 and 5 come before login, so creating links is open to everyone until ticket 4. In ticket 4 the owner becomes required, and the old test links are cleared from the local database **after asking first**.
 
 ## Listing links
 

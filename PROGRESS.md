@@ -2,12 +2,23 @@
 
 How to use this file:
 - Do one box at a time. Tick it only after you SAW the check work.
-- New chat or new session? Start with: "Read PROGRESS.md and continue from the first unticked box."
+- New chat or new session? Start with: "Read PROGRESS.md and continue from the next unticked box in the Order of work."
 - If a new step comes up, add it here so nobody forgets it.
 
 Terminals (2 total):
 - Terminal 1: Claude Code (writes code; the reviewer runs inside it too)
 - Terminal 2: yours (runs the app, curl, git)
+
+---
+
+## Order of work
+
+The boxes below are grouped by topic. Do them in this order:
+
+1. Ticket 2, then ticket 5 (clicks)
+2. Stage 2 (k6), stage 3 (Redis), stage 4 (BullMQ, then Kafka)
+3. Tickets 3, 4, 6, 7 and section F
+4. Stages 5, 6, 7
 
 ---
 
@@ -45,11 +56,14 @@ Terminals (2 total):
 ### E. Build (repeat the ticket loop for each one)
 - [x] Ticket 1. Create a short link and redirect
 - [ ] Ticket 2. Validate URLs and return clear errors
+- [ ] Ticket 5. Save every click
+
+**Now do stages 2, 3 and 4, then come back here.**
+
 - [ ] Ticket 3. Register and log in
   - [ ] REMINDER: before committing, open a NEW Claude Code session in Terminal 2 and type: "Review my uncommitted changes against the ticket 3 file. Only report problems, don't edit anything."
 - [ ] Ticket 4. Links belong to users (list, delete, ownership check)
   - [ ] REMINDER: before committing, open a NEW Claude Code session in Terminal 2 and type: "Review my uncommitted changes against the ticket 4 file. Only report problems, don't edit anything."
-- [ ] Ticket 5. Save every click
 - [ ] Ticket 6. Stats endpoint
 - [ ] Ticket 7. Dockerfile and README
 
@@ -60,35 +74,61 @@ Terminals (2 total):
 - [ ] F2. Security review
 - [ ] F3. Explain the main decisions in my own words, without looking
 - [ ] F4. Push and tag `stage-1`
+- [ ] Quiz: ask my mentor chat for 5 questions
 
 ---
 
 ## The ticket loop (every ticket, same order)
 
 1. `/clear` in Terminal 1 for a fresh session
-2. Create a git branch for the ticket
-3. Ask Claude to read the ticket and tell me its plan. No code yet
-4. Agree on the plan
-5. Claude writes a failing test, then the code
-6. Claude shows proof: test output and a real request and response
-7. I test it myself in Terminal 2
-8. The reviewer runs automatically. No report? Type: "run the reviewer"
-9. Claude fixes the real problems. Run the tests again
-10. I read the diff. If I don't understand something, I ask
-11. Commit and merge
-12. Tick the box here
-13. Write 2-3 lines below in Notes: what I learned
+2. Claude does these without stopping in between:
+   - Create a git branch for the ticket
+   - Read the ticket and save the plan in it
+   - Build it, writing each test before its code
+   - Run the reviewer and fix the real problems
+   - Run the tests again
+   - Commit, push the branch and open a PR with `gh`. The PR description is short: what changed, why, and how it was tested
+3. Claude stops to ask only for: new packages, deleting data, security decisions, or anything not in the spec
+4. Claude ends with at most 10 lines: what changed, what the reviewer found, what was fixed or skipped, and how I can try it
+5. I test it myself in Terminal 2
+6. I read the diff on GitHub. If I don't understand something, I ask
+7. Claude never merges until I say so
+8. Tick the box here
+9. Write 2-3 lines below in Notes: what I learned
 
 ---
 
 ## Later stages (details added when we get there)
 
-- [ ] Stage 2. Load test with k6. Save the "before" numbers
-- [ ] Stage 3. Redis cache. Compare with stage 2
-- [ ] Stage 4. Queue for clicks: BullMQ, then Kafka
-- [ ] Stage 5. ClickHouse for analytics
-- [ ] Stage 6. Prometheus + Grafana
-- [ ] Stage 7. GitHub Actions
+### Stage 2: Load test with k6
+- [ ] Load test with k6. Save the "before" numbers
+- [ ] I write the most important function by hand, Claude reviews it
+- [ ] Quiz: ask my mentor chat for 5 questions
+
+### Stage 3: Redis cache
+- [ ] Redis cache. Compare with stage 2
+- [ ] I write the most important function by hand, Claude reviews it
+- [ ] Quiz: ask my mentor chat for 5 questions
+
+### Stage 4: Queue for clicks
+- [ ] BullMQ
+- [ ] Kafka
+- [ ] I write the most important function by hand, Claude reviews it
+- [ ] Quiz: ask my mentor chat for 5 questions
+
+**Before stage 5: finish tickets 3, 4, 6, 7 and section F.**
+
+### Stage 5: ClickHouse
+- [ ] ClickHouse for analytics
+- [ ] Quiz: ask my mentor chat for 5 questions
+
+### Stage 6: Monitoring
+- [ ] Prometheus + Grafana
+- [ ] Quiz: ask my mentor chat for 5 questions
+
+### Stage 7: CI
+- [ ] GitHub Actions
+- [ ] Quiz: ask my mentor chat for 5 questions
 
 ---
 

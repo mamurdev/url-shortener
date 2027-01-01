@@ -2,7 +2,7 @@
 
 **Goal:** I can see how many clicks my link got, and on which days.
 **Spec:** [Stats](../spec.md#stats), [Ownership](../spec.md#ownership)
-**Needs:** ticket 5
+**Needs:** tickets 4 and 5
 
 ## What to build
 - `GET /links/:code/stats` needs a token and returns:

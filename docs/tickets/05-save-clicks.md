@@ -2,7 +2,7 @@
 
 **Goal:** every visit to a short link is saved, and a problem with saving never stops the visitor.
 **Spec:** [Clicks](../spec.md#clicks)
-**Needs:** ticket 4
+**Needs:** ticket 2
 
 ## What to build
 - `GET /:code` saves a click, then sends the 302.
@@ -22,7 +22,7 @@
 - [ ] A user agent with 600 characters is saved with 512.
 - [ ] When saving throws an error, the visitor still gets the 302, and the log has the link code.
 - [ ] `HEAD` gives a 302 and saves nothing.
-- [ ] Unknown and deleted codes give 404 and save nothing.
+- [ ] Unknown codes give 404 and save nothing.
 - [ ] The saved click has no IP address.
 
 ## How to check by hand
