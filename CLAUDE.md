@@ -40,3 +40,4 @@ This replaces the global "show the report, then stop" review rule. Full steps ar
 - Stop and ask only for: new packages, deleting data, security decisions, or anything not in the spec.
 - End with at most 10 lines: what changed, what the reviewer found, what was fixed or skipped, and how to try it.
 - Never merge until I say so.
+- PRs are squash merged, so the PR title must be a good commit message, like `feat: cache links in Redis`. Small docs changes go straight to main, without a merge commit.
