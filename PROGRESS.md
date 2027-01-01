@@ -23,6 +23,7 @@ Already built: tickets 1, 2 and 5, and the stage 2 load test.
 4. Tickets 3, 4, 6, 7 and section F
 5. Stage 4b: Kafka (a small version), then stage 5: ClickHouse
 6. Stages 6 and 7
+7. Stage 8: put it online
 
 After stages 3, 3b and 4, run the same k6 test with 50 visitors and add the result to `docs/load-tests.md`.
 
@@ -113,7 +114,7 @@ Safety rules:
 ### Stage 2: Load test with k6
 - [x] Load test with k6. Save the "before" numbers
 - [x] I write the most important function by hand, Claude reviews it
-- [ ] Quiz: ask my mentor chat for 5 questions
+- [x] Quiz: ask my mentor chat for 5 questions
 
 ### Stage 3: Redis cache
 Decisions:
@@ -154,6 +155,20 @@ Steps:
 
 ### Stage 7: CI
 - [ ] GitHub Actions
+- [ ] Quiz: ask my mentor chat for 5 questions
+
+### Stage 8: Put it online (AWS basics)
+Decisions:
+- One Lightsail server with 2 GB of memory (about $12 a month).
+- Don't create the AWS account before this stage, because the free credits expire.
+
+Steps:
+- [ ] Create the AWS account on the free plan and set a billing alert first
+- [ ] Run the app on the server with HTTPS
+- [ ] Keep secrets out of the code, and keep the databases closed to the internet
+- [ ] Back up MongoDB and test restoring it
+- [ ] Save screenshots and write the deploy steps in the README
+- [ ] Delete the server when I'm finished, because a stopped server still costs money
 - [ ] Quiz: ask my mentor chat for 5 questions
 
 ---
