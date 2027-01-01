@@ -55,7 +55,7 @@ The boxes below are grouped by topic. Do them in this order:
 
 ### E. Build (repeat the ticket loop for each one)
 - [x] Ticket 1. Create a short link and redirect
-- [ ] Ticket 2. Validate URLs and return clear errors
+- [x] Ticket 2. Validate URLs and return clear errors
 - [ ] Ticket 5. Save every click
 
 **Now do stages 2, 3 and 4, then come back here.**
