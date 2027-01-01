@@ -113,6 +113,8 @@ Tickets 1, 2 and 5 come before login, so creating links is open to everyone unti
   *Why:* it's simple and easy to test. It adds a little time to each redirect, which we measure in stage 2 and improve in stage 4.
 - **If saving the click fails, we log the error with the link code and still send the 302.**
   *Why:* the visitor should always reach the page.
+- **We wait at most 1 second for the save, then treat it as failed and redirect.**
+  *Why:* a database that hangs must not hold the visitor. The click can still be saved later, so the log can report a click that does exist.
 - **Every `GET` visit counts as a click. `HEAD` requests redirect but don't count.**
   *Why:* `HEAD` asks only for headers, so nobody is opening the page.
 
