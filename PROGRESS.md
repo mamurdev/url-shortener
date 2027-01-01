@@ -20,6 +20,10 @@ The boxes below are grouped by topic. Do them in this order:
 3. Tickets 3, 4, 6, 7 and section F
 4. Stages 5, 6, 7
 
+Safety rules:
+- The GitHub repo is public, so never commit secrets. Real values go only in `.env`.
+- Until tickets 3 and 4 are done, the app stays on `127.0.0.1` and is never deployed. Until then, anyone who can reach it can create links.
+
 ---
 
 ## Stage 1: Working app (NestJS + MongoDB + Docker)
@@ -56,7 +60,7 @@ The boxes below are grouped by topic. Do them in this order:
 ### E. Build (repeat the ticket loop for each one)
 - [x] Ticket 1. Create a short link and redirect
 - [x] Ticket 2. Validate URLs and return clear errors
-- [ ] Ticket 5. Save every click
+- [x] Ticket 5. Save every click
 
 **Now do stages 2, 3 and 4, then come back here.**
 
@@ -101,8 +105,8 @@ The boxes below are grouped by topic. Do them in this order:
 ## Later stages (details added when we get there)
 
 ### Stage 2: Load test with k6
-- [ ] Load test with k6. Save the "before" numbers
-- [ ] I write the most important function by hand, Claude reviews it
+- [x] Load test with k6. Save the "before" numbers
+- [x] I write the most important function by hand, Claude reviews it
 - [ ] Quiz: ask my mentor chat for 5 questions
 
 ### Stage 3: Redis cache

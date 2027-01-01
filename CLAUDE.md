@@ -29,7 +29,8 @@ An API that turns long URLs into short links, redirects visitors, and counts cli
 
 - We build in stages. Check PROGRESS.md. Don't add Redis, queues, Kafka, ClickHouse or monitoring before their stage.
 - Use @nestjs/mongoose for the database.
-- The GitHub repo stays private and the app listens only on `127.0.0.1` until tickets 3 and 4 are done. Until then, anyone who can reach the app can create links.
+- The GitHub repo is public. Never commit secrets: real values go only in `.env`, and `.env.example` has placeholders.
+- Until tickets 3 and 4 are done, the app listens only on `127.0.0.1` and is never deployed. Until then, anyone who can reach the app can create links.
 
 ## Ticket loop
 
