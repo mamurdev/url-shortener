@@ -15,10 +15,16 @@ Terminals (2 total):
 
 The boxes below are grouped by topic. Do them in this order:
 
-1. Ticket 2, then ticket 5 (clicks)
-2. Stage 2 (k6), stage 3 (Redis), stage 4 (BullMQ, then Kafka)
-3. Tickets 3, 4, 6, 7 and section F
-4. Stages 5, 6, 7
+Already built: tickets 1, 2 and 5, and the stage 2 load test.
+
+1. Stage 3: Redis cache
+2. Stage 3b: 2-3 copies of the app behind Nginx
+3. Stage 4: BullMQ for clicks
+4. Tickets 3, 4, 6, 7 and section F
+5. Stage 4b: Kafka (a small version), then stage 5: ClickHouse
+6. Stages 6 and 7
+
+After stages 3, 3b and 4, run the same k6 test with 50 visitors and add the result to `docs/load-tests.md`.
 
 Safety rules:
 - The GitHub repo is public, so never commit secrets. Real values go only in `.env`.
@@ -62,7 +68,7 @@ Safety rules:
 - [x] Ticket 2. Validate URLs and return clear errors
 - [x] Ticket 5. Save every click
 
-**Now do stages 2, 3 and 4, then come back here.**
+**Now do stages 3, 3b and 4, then come back here.**
 
 - [ ] Ticket 3. Register and log in
   - [ ] REMINDER: before committing, open a NEW Claude Code session in Terminal 2 and type: "Review my uncommitted changes against the ticket 3 file. Only report problems, don't edit anything."
@@ -110,17 +116,31 @@ Safety rules:
 - [ ] Quiz: ask my mentor chat for 5 questions
 
 ### Stage 3: Redis cache
-- [ ] Redis cache. Compare with stage 2
-- [ ] I write the most important function by hand, Claude reviews it
+Decisions:
+- Store the link id and the URL. The click needs the id, and the redirect needs the URL.
+- Each entry lives for 1 hour (TTL).
+- If Redis is down, use MongoDB.
+
+Steps:
+- [ ] Redis cache
+- [ ] I write the cache-aside function by hand, Claude reviews it
+- [ ] k6 with 50 visitors. Add the result to `docs/load-tests.md` and compare with stage 2
 - [ ] Quiz: ask my mentor chat for 5 questions
+
+### Stage 3b: More copies of the app
+- [ ] 2-3 copies of the app behind Nginx
+- [ ] k6 with 50 visitors. Add the result to `docs/load-tests.md` and compare with stage 3
 
 ### Stage 4: Queue for clicks
 - [ ] BullMQ
-- [ ] Kafka
 - [ ] I write the most important function by hand, Claude reviews it
+- [ ] k6 with 50 visitors. Add the result to `docs/load-tests.md` and compare with stage 3b
 - [ ] Quiz: ask my mentor chat for 5 questions
 
-**Before stage 5: finish tickets 3, 4, 6, 7 and section F.**
+**Before stage 4b: finish tickets 3, 4, 6, 7 and section F.**
+
+### Stage 4b: Kafka
+- [ ] Kafka, a small version
 
 ### Stage 5: ClickHouse
 - [ ] ClickHouse for analytics
@@ -141,3 +161,6 @@ Safety rules:
 ### Ticket 1
 - Duplicate codes: `unique: true` of MongoDB refuses to have the same code twice. Attempts are allowed up to 5 times.
 - Race condition: two requests check at the same moment, both think the code is free, and both save it. So we save first and don't check.
+
+### Stage 2
+-So to summarize, we ran `k6`, and the max limit of redirects was around 5200. The bottleneck here is our node is running only in only one core of our cpu. To increase the limit, we can distribute the task to more librarians ie cores. How do we do it? I guess we'll find out later. 
